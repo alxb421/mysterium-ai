@@ -53887,7 +53887,7 @@ function $ee() {
 function ete(n) {
    const e = j.useRef(null),
       t = j.useRef(null);
-   return j.useEffect(() => (e.current = new Audio("../sounds/planet-hover.mp3"), t.current = new Audio("sounds/planet-click.mp3"), e.current.volume = .4, t.current.volume = .4, () => {
+   return j.useEffect(() => (e.current = new Audio("/mysterium-ai/sounds/planet-hover.mp3"), t.current = new Audio("sounds/planet-click.mp3"), e.current.volume = .4, t.current.volume = .4, () => {
       e.current = null, t.current = null
    }), []), {
       playHover: () => {
