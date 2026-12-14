@@ -51237,7 +51237,7 @@ function b$({
             duration: 1.5,
             ease: "power2.out",
             onComplete: () => {
-               const yt = window.location.pathname.split("/")[1],
+               const yt = window.location.pathname.replace(/^\/mysterium-ai/, "").split("/")[1],
                   Mt = ["ro", "es", "fr", "de", "it"].includes(yt) ? `/${yt}` : "";
                r(`${Mt}/portfolio`), setTimeout(() => window.scrollTo({
                   top: 0
@@ -54521,7 +54521,7 @@ function Y4() {
          className: "flex gap-5 justify-center text-center md:text-right",
          children: [H.jsxs("a", {
             className: "opacity-100 hover:opacity-50 duration-200",
-            href: "/privacy",
+            href: "/mysterium-ai/privacy",
             target: "_blank",
             children: [" ", n("privacyPolicy"), " "]
          }), H.jsx("p", {
@@ -57250,7 +57250,7 @@ function hie() {
       i18n: t
    } = rs();
    return j.useEffect(() => {
-      ni.get("https://ong.mysterium-ai.com/projects.json").then(i => e(i.data)).catch(i => console.error("Error al cargar proyectos", i))
+      ni.get("/mysterium-ai/projects.json").then(i => e(i.data)).catch(i => console.error("Error al cargar proyectos", i))
    }, [t.language]), n
 }
 
@@ -59064,7 +59064,7 @@ function Hie() {
          }
       }).then(() => e(!0)).catch(() => r("No tenés permisos para ver esta sección.")).finally(() => i(!1))
    }, []), j.useEffect(() => {
-      n && ni.get("https://ong.mysterium-ai.com/projects.json", {
+      n && ni.get("/mysterium-ai/projects.json", {
          withCredentials: !0
       }).then(O => l(O.data)).catch(() => r("No se pudieron obtener los proyectos."))
    }, [n]);
@@ -62312,7 +62312,7 @@ function aue() {
 }
 jH.createRoot(document.getElementById("root")).render(H.jsx($o.StrictMode, {
    children: H.jsx(_V, {
-      children: H.jsx(rV, {
+      children: H.jsx(rV, {basename: "/mysterium-ai",
          children: H.jsx(aue, {})
       })
    })
